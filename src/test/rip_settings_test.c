@@ -623,7 +623,7 @@ static int test_inertia(void) {
      * another synthetic interval can emit scroll. */
     ret = zmk_input_processor_runtime_set_inertia_decay(
         dev, 0, ZMK_INPUT_PROCESSOR_RUNTIME_WRITE_MODE_TEMPORARY);
-    if (ret < 0 || (ret = zmk_keymap_layer_activate(1, false)) < 0 ||
+    if (ret < 0 || (ret = zmk_keymap_layer_activate(1)) < 0 ||
         (ret = zmk_input_processor_runtime_set_active_layers(
              dev, BIT(1), ZMK_INPUT_PROCESSOR_RUNTIME_WRITE_MODE_TEMPORARY)) < 0 ||
         (ret = process_test_relative_x(dev, 3, &output)) < 0 ||
@@ -631,7 +631,7 @@ static int test_inertia(void) {
         LOG_ERR("Failed to start inertia on targeted layer");
         return ret < 0 ? ret : -EINVAL;
     }
-    ret = zmk_keymap_layer_deactivate(1, false);
+    ret = zmk_keymap_layer_deactivate(1);
     if (ret < 0 || zmk_input_processor_runtime_test_inertia_active(dev) ||
         (ret = inertia_tail_tick(dev, &inertia_output)) < 0 ||
         inertia_output != 0 || zmk_input_processor_runtime_test_inertia_active(dev)) {

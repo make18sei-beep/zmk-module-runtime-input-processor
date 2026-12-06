@@ -245,7 +245,7 @@ static void temp_layer_activation_work_handler(struct k_work *work) {
     }
 
     // Activate the temp-layer layer
-    int ret = zmk_keymap_layer_activate(data->temp_layer_layer, false);
+    int ret = zmk_keymap_layer_activate(data->temp_layer_layer);
     if (ret == 0) {
         data->temp_layer_layer_active = true;
         LOG_INF("Temp-layer layer %d activated", data->temp_layer_layer);
@@ -264,7 +264,7 @@ static void temp_layer_deactivation_work_handler(struct k_work *work) {
     }
 
     // Deactivate the temp-layer layer
-    int ret = zmk_keymap_layer_deactivate(data->temp_layer_layer, false);
+    int ret = zmk_keymap_layer_deactivate(data->temp_layer_layer);
     if (ret == 0) {
         data->temp_layer_layer_active = false;
         LOG_INF("Temp-layer layer %d deactivated", data->temp_layer_layer);
@@ -680,7 +680,7 @@ static void inertia_emit(uint16_t code, int16_t value) {
         return;
     }
 
-    int ret = zmk_endpoint_send_mouse_report();
+    int ret = zmk_endpoints_send_mouse_report();
     if (ret < 0) {
         LOG_WRN("Inertia report failed: %d", ret);
     }
@@ -1527,7 +1527,7 @@ static void load_processor_defaults(const struct device *dev) {
 
     // Deactivate temp-layer layer if active
     if (data->temp_layer_layer_active) {
-        zmk_keymap_layer_deactivate(data->temp_layer_layer, false);
+        zmk_keymap_layer_deactivate(data->temp_layer_layer);
         data->temp_layer_layer_active = false;
     }
 
@@ -2199,7 +2199,7 @@ static int position_state_changed_listener(const zmk_event_t *eh) {
         LOG_DBG("Deactivating temp-layer layer %d due to key press at position %d",
                 data->temp_layer_layer, ev->position);
         k_work_cancel_delayable(&data->temp_layer_deactivation_work);
-        int ret = zmk_keymap_layer_deactivate(data->temp_layer_layer, false);
+        int ret = zmk_keymap_layer_deactivate(data->temp_layer_layer);
         if (ret == 0) {
             data->temp_layer_layer_active = false;
             LOG_INF("Temp-layer layer %d deactivated by key press", data->temp_layer_layer);
